@@ -152,18 +152,6 @@ function confirmation() {
       ${next(t('Simuler le versement','Simulate payment'))}
     </form>`;
 }
-function motionLabel() {
-  const label = document.body.classList.contains('paused')
-    ? t('Reprendre l’animation','Resume animation')
-    : t('Mettre l’animation en pause','Pause animation');
-  $('#motion').setAttribute('aria-label',label);
-  $('#motion').title = label;
-}
-$('#motion').addEventListener('click',()=>{
-  document.body.classList.toggle('paused');
-  motionLabel();
-});
-
 // This session uses only the built-in fictional subscriber.
 let signedIn = false;
 function accountNav() {
@@ -206,7 +194,6 @@ function render(to, focus=true) {
   document.title = t('E²C · Démo','E²C · Demo');
   $('#slogan').innerHTML = t('Votre<br>énergie<br><em>à portée<br>de main !</em>', 'Power<br>at your<br><em>fingertips!</em>');
   accountNav();
-  motionLabel();
   $('#help').textContent = t('Aide','Help');
   $('#category').textContent = t('Paiement en ligne · Démo','Online payment · Demo');
   $('.privacy span').textContent = t('Démonstration · Aucun débit réel','Demo · No real charges');

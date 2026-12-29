@@ -6,7 +6,7 @@ Cette démonstration fonctionne avec un compte fictif et quatre factures. Elle n
 
 ## Essai
 
-Ouvrir `dist/index.html` dans un navigateur ou servir le dossier `dist/` sur un serveur de test privé. Les fichiers du site et la police sont inclus. Le sélecteur FR / EN permet de changer la langue à chaque étape.
+Ouvrir `dist/index.html` dans un navigateur ou servir le dossier `dist/` sur un serveur de test privé. Les fichiers du site et la police sont inclus. Le sélecteur FR / EN et l’aide se trouvent en haut à droite à chaque étape. Le bouton à côté de « © 2026 E²C » permet de suspendre le fond animé. Avec la réduction des animations activée sur l’appareil, le décor reste fixe. Le panorama est inclus dans le site. Pour le régénérer, exécuter `node tools/twilight.cjs` avec le module `sharp` disponible.
 
 Le formulaire s’ouvre sur « Mon branchement ». Cliquer sur « Utiliser un exemple » puis « Continuer » pour accéder au solde avec le numéro de branchement fictif `0000 00 0001`. À l’étape 2, le nom et le prénom fictifs MABIALA Grâce figurent sous le numéro de branchement. Ce compte démarre à 85 867 FCFA, dont 70 000 FCFA de dettes et 15 867 FCFA pour la facture en cours.
 

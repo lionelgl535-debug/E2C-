@@ -9,12 +9,12 @@
   <title>E²C · Démo</title>
   <link rel="icon" href="assets/favicon.png">
   <link rel="preload" href="assets/outfit.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=24">
   <script src="ledger.js?v=21" defer></script>
   <script src="vendor/pdf-lib.min.js" defer></script>
   <script src="receipt-assets.js" defer></script>
   <script src="receipt.js?v=20" defer></script>
-  <script src="app.js?v=23" defer></script>
+  <script src="app.js?v=24" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -26,7 +26,27 @@
   <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
   <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
 </svg>
-<div class="decor" aria-hidden="true"></div>
+<div class="decor" aria-hidden="true">
+  <div class="skyline"></div>
+  <div class="horizon"></div>
+  <svg class="grid grid-left" viewBox="-500 -305 1000 820">
+    <defs>
+      <path id="cable-a" d="M-500-357Q-220-75-53 77Q123 259 484 173"/>
+      <path id="cable-b" d="M-500-184Q-126 50 69 131Q250 210 500 195"/>
+      <path id="cable-c" d="M-500-142Q-236-4-80 185Q125 379 484 236"/>
+    </defs>
+    <image href="assets/reseau.svg" x="-500" y="-305" width="1000" height="820"/>
+    <use href="#cable-a" class="pulse"/>
+    <use href="#cable-b" class="pulse warm"/>
+    <use href="#cable-c" class="pulse low"/>
+  </svg>
+  <svg class="grid grid-right" viewBox="-500 -305 1000 820">
+    <image href="assets/reseau.svg" x="-500" y="-305" width="1000" height="820"/>
+    <use href="#cable-a" class="pulse"/>
+    <use href="#cable-b" class="pulse warm"/>
+    <use href="#cable-c" class="pulse low"/>
+  </svg>
+</div>
 <div class="page">
   <main>
     <div class="poster">
@@ -35,18 +55,29 @@
       <div id="slogan"></div>
     </div>
     <section id="checkout">
-      <nav></nav>
-      <div class="kicker"><span id="category"></span>
-        <label class="language"><svg aria-hidden="true"><use href="#globe"/></svg>
-          <select id="lang" aria-label="Langue / Language"><option value="fr">FR</option><option value="en">EN</option></select>
-          <svg aria-hidden="true"><use href="#down"/></svg>
-        </label>
+      <div class="checkout-bar">
+        <nav></nav>
+        <div class="tools">
+          <button type="button" id="help" data-action="faq" aria-haspopup="dialog">Aide</button>
+          <label class="language"><svg aria-hidden="true"><use href="#globe"/></svg>
+            <select id="lang" aria-label="Langue / Language"><option value="fr">FR</option><option value="en">EN</option></select>
+            <svg aria-hidden="true"><use href="#down"/></svg>
+          </label>
+        </div>
       </div>
+      <div class="kicker"><span id="category"></span></div>
       <ol id="steps"></ol>
       <div id="stage"><noscript>Activez JavaScript pour essayer le paiement de démonstration.</noscript></div>
       <button class="privacy" data-action="privacy"><svg aria-hidden="true"><use href="#lock"/></svg><span></span></button>
     </section>
   </main>
+  <footer>
+    <small>© 2026 E²C</small>
+    <button type="button" id="motion" aria-label="Mettre l’animation en pause">
+      <svg class="pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></svg>
+      <svg class="play" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5v14l11-7Z" fill="currentColor"/></svg>
+    </button>
+  </footer>
 </div>
 <dialog aria-labelledby="dialog-title">
   <div class="dialog-head"><h2 id="dialog-title"></h2><button data-action="close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>

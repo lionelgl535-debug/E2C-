@@ -13,19 +13,48 @@ a:hover,button.link:hover,nav button:hover{text-decoration:underline;text-underl
 .decor{
   position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;
   --margin-centre:clamp(4.8vw,25vw - 260px,11vw);
-  background:
-    url("assets/ville.svg") center bottom / auto clamp(77px,13vh,165px) repeat-x,
-    radial-gradient(ellipse at 95% 90%,#f49a5538,transparent 19%),
-    radial-gradient(ellipse at 12% 84%,#1662d88c,transparent 35%),
-    linear-gradient(#03091b 0%,#061531 43%,#0f3472 74%,#1455a4 90%,#071d3d);
+  background:linear-gradient(#040b25,#16417a 68%,#0a1f40);
 }
-.decor::before,.decor::after{
-  content:"";position:absolute;bottom:0;height:100%;aspect-ratio:1000/820;
-  background:url("assets/reseau.svg") center/contain no-repeat;
+.skyline,.horizon,.decor:after{position:absolute;inset:0}
+.skyline{
+  background:url("assets/crepuscule.webp") 70% center / 100% 100% no-repeat;
+  transform-origin:55% 78%;animation:panorama 28s ease-in-out infinite alternate;
 }
-.decor::before{left:var(--margin-centre);transform:translateX(-50%)}
-.decor::after{right:var(--margin-centre);height:77%;transform:translateX(50%) scaleX(-1)}
-.page{width:min(1040px,calc(100vw - 160px));padding:25px 0}
+.horizon{
+  background:radial-gradient(ellipse at 87% 70%,#ff963936,transparent 27%),
+    radial-gradient(ellipse at 10% 56%,#008dff61,transparent 36%);
+  animation:dusk 12s ease-in-out infinite alternate;
+}
+.decor:after{content:"";background:linear-gradient(#00103114,#010d281c 60%,#00143630 77%,#000a24db)}
+.grid{
+  position:absolute;width:auto;aspect-ratio:1000/820;height:125%;bottom:6%;
+  stroke:none;animation:travelling 28s ease-in-out infinite alternate;transform-origin:center;
+}
+.grid-left{left:var(--margin-centre);transform:translateX(-50%)}
+.grid-right{right:var(--margin-centre);height:99%;bottom:9%;transform:translateX(50%) scaleX(-1)}
+.pulse{
+  fill:none;stroke:#d5faff;stroke-width:2.8;stroke-dasharray:2 5 17 5 42 549;
+  filter:drop-shadow(0 0 4px #00ccff);animation:current 5.4s linear infinite;
+}
+.pulse.warm{stroke:#ffdc80;stroke-width:2;filter:drop-shadow(0 0 4px #ff9d28);animation-duration:7.5s;animation-delay:-3s}
+.grid-right .pulse{animation-delay:-2.6s}
+.pulse.low{animation-duration:6.2s;animation-delay:-1s;animation-direction:reverse}
+@keyframes current{to{stroke-dashoffset:-620}}
+@keyframes panorama{from{transform:scale(1.04) translateX(1%)}to{transform:scale(1.13) translateX(-2%)}}
+@keyframes travelling{from{translate:1.6vw 0;scale:.96}to{translate:-1.6vw 0;scale:1.04}}
+@keyframes dusk{from{opacity:.32}to{opacity:1}}
+.page{width:min(1040px,calc(100vw - 160px));padding:48px 0 6px}
+footer{position:relative;min-height:42px;display:grid;place-items:center;color:white;text-shadow:0 1px 4px #01091f,0 0 10px #01091f}
+footer small{font-size:13px;font-weight:500;letter-spacing:.04em}
+#motion{position:absolute;right:0;display:grid;place-items:center;color:white;width:38px;height:38px;border-radius:50%;background:#05173366}
+#motion:hover{background:#0d285a}
+#motion .play,.paused #motion .pause{display:none}
+.paused #motion .play{display:block}
+.paused .decor *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+  .decor *{animation:none}
+  .pulse,#motion{display:none}
+}
 .kicker,.between,.links,.row,.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .kicker>span{text-transform:uppercase;font-size:10.5px;letter-spacing:.19em;font-weight:650}
 main{display:grid;grid-template-columns:48% 52%;background:white;overflow:hidden;border-radius:6px;box-shadow:0 22px 60px #0004;min-height:568px}
@@ -43,6 +72,10 @@ main{display:grid;grid-template-columns:48% 52%;background:white;overflow:hidden
   background:url("assets/lignes.svg") right -18px bottom -12px / 155px auto no-repeat;
   opacity:.38;mask-image:linear-gradient(to top,black,transparent 115px);
 }
+.checkout-bar{display:flex;align-items:center;flex-wrap:wrap-reverse;gap:4px 12px}
+.tools{display:flex;align-items:center;margin-left:auto;gap:14px}
+#help{color:#113d9e;font-size:14px;min-height:38px;min-width:36px}
+#help:hover{text-decoration:underline;text-underline-offset:4px}
 nav{display:flex;align-items:center;justify-content:flex-end;gap:15px;font-size:16px}
 nav span{height:17px;width:1px;background:#d1d8e5}
 nav button{font-weight:600;color:#113d9e;line-height:22px;min-height:38px}
@@ -52,7 +85,7 @@ nav button:last-child:hover,.chip:hover{background:#dee6ff}
 .account-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px}
 .kicker{color:var(--blue);margin:21px 0 23px}
 .language{display:flex;align-items:center;gap:6px;position:relative;color:#111;font-size:13px}
-.language select{font-size:12px;font-weight:650;background:transparent;color:inherit;border:0;appearance:none;padding:4px 18px 4px 23px}
+.language select{font-size:13px;font-weight:650;background:transparent;color:inherit;border:0;appearance:none;padding:4px 18px 4px 23px;min-height:38px}
 .language svg{position:absolute;pointer-events:none}
 .language svg:last-child{right:1px;width:12px}
 #steps{display:flex;padding:0;margin:0;list-style:none;color:var(--muted);font-size:11px;align-items:center}
@@ -199,9 +232,10 @@ dialog:has(#recover) .dialog-head button:hover{background:#e3ebfb}
 }
 @media(max-width:800px){
   .decor{--margin-centre:5vw}
-  .decor::before{height:88%}
-  .decor::after{height:68%}
-  .page{width:min(94vw,530px);padding:20px 0}
+  .skyline{background-size:cover}
+  .grid-left{height:112%}
+  .grid-right{height:90%}
+  .page{width:min(94vw,530px);padding:22px 0 4px}
   main{display:block;border-radius:9px;min-height:0}
   .poster{height:auto;aspect-ratio:2.26;clip-path:polygon(0 0,100% 0,100% 94%,0 100%)}
   .photo{object-position:50% 31%;width:76%;right:0;mask-image:linear-gradient(to right,transparent,#000 23%)}
@@ -213,13 +247,15 @@ dialog:has(#recover) .dialog-head button:hover{background:#e3ebfb}
     background-position:-9px -3px;background-size:105px auto;
     mask-image:linear-gradient(to bottom,black,transparent 76px);opacity:.55;
   }
-  nav{font-size:14px;gap:12px}
+  .tools{gap:9px}
+  nav{font-size:14px;gap:10px}
   nav button:last-child{padding:7px 11px}
   .kicker,#checkout:not([data-step="1"]) .kicker{margin:13px 0 16px}
   .kicker>span{font-size:10px}
-  #steps{font-size:11px}
-  #steps li{gap:5px}
-  #steps li:not(:last-child):after{margin:0 6px 0 1px}
+  #steps{font-size:10px}
+  #steps b{width:16px;height:16px;line-height:1}
+  #steps li{gap:3px}
+  #steps li:not(:last-child):after{margin:0 4px 0 1px}
   h1{font-size:29px;margin:23px 0 22px}
   #lookup label{font-size:15px}
   .links{margin:16px 0 20px}
@@ -247,9 +283,14 @@ dialog:has(#recover) .dialog-head button:hover{background:#e3ebfb}
   .paid-icon{width:96px;height:96px}
   .receipt-sheet h1{font-size:32px;margin:27px 0 30px}
 }
+@media(max-width:490px){
+  #steps li{gap:2px}
+  #steps li:not(:last-child):after{top:7.5px}
+  .step-return{padding:6px 2px;margin:-6px -2px}
+}
 @media(max-width:375px){
   #checkout,#checkout:not([data-step="1"]){padding-inline:5%}
-  #steps{font-size:10px}
+  #steps{font-size:9.5px}
   .links button{font-size:11px}
   #connection{font-size:15px}
   #target{font-size:13px}

@@ -1,0 +1,61 @@
+// The surcharge is rounded once per payment, separately from the invoice allocation.
+const billing = (() => {
+  const feeBps = 350;
+  const invoices = [
+    { id:'20250800000001', name:'Juil. – août 2025', amount:7867 },
+    { id:'20251000000002', name:'Sept. – oct. 2025', amount:15867 },
+    { id:'20251200000003', name:'Nov. – déc. 2025', amount:46266 },
+    { id:'20260200000001', name:'Janv. – févr. 2026', amount:15867 }
+  ];
+  const current = invoices.at(-1).id;
+  const sum = (items, prop) => items.reduce((n, item) => n + item[prop], 0);
+  const initial = sum(invoices, 'amount');
+  const initialState = () => invoices.map(bill => ({...bill, due:bill.amount}));
+  function balances(bills) {
+    const due = sum(bills, 'due');
+    const period = bills.find(b => b.id === current).due;
+    return { due, period, arrears:due - period, paid:initial - due };
+  }
+  function matches(bill, target) {
+    return target === 'all' || bill.id === target || (target === 'arrears' && bill.id !== current);
+  }
+  function limit(bills, target) {
+    return sum(bills.filter(bill => matches(bill, target)), 'due');
+  }
+  function apply(bills, target, amount, rate = feeBps) {
+    if (!Number.isSafeInteger(amount) || amount <= 0 || amount > limit(bills, target)) return null;
+    if (!Number.isInteger(rate) || rate < 0 || rate > 10000) return null;
+    const fee = Math.round(amount * rate / 10000);
+    let left = amount;
+    const parts = [];
+    const after = bills.map(bill => {
+      if (!left || !bill.due || !matches(bill, target)) return bill;
+      const payment = Math.min(left, bill.due);
+      left -= payment;
+      const due = bill.due - payment;
+      parts.push({id:bill.id, name:bill.name, payment, due});
+      return {...bill, due};
+    });
+    return {bills:after, parts, balance:balances(after), amount, feeBps:rate, fee, total:amount+fee};
+  }
+  // Rebuild from accepted payments, so truncating the list on screen never loses a payment.
+  function replay(events) {
+    let bills = initialState();
+    const receipts = [];
+    if (!Array.isArray(events)) throw Error('Historique illisible');
+    for (const event of events) {
+      if (!event || !['mtn','airtel'].includes(event.network) ||
+          !Number.isSafeInteger(event.date) || event.date < 1 || event.date >= 8640000000000000)
+        throw Error('Versement illisible');
+      // Receipts saved before the surcharge was introduced had no fee.
+      const result = apply(bills, event.target, event.amount, event.feeBps ?? 0);
+      if (!result) throw Error('Versement incohérent');
+      const before = balances(bills);
+      bills = result.bills;
+      receipts.push({...event, feeBps:result.feeBps, fee:result.fee, total:result.total,
+        before, parts:result.parts, balance:result.balance, number:receipts.length+1});
+    }
+    return {bills, receipts:receipts.reverse(), balance:balances(bills)};
+  }
+  return {initial, current, limit, apply, replay, feeBps};
+})();

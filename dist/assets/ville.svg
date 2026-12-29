@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 120">
+  <defs>
+    <pattern id="windows" width="53" height="21" patternUnits="userSpaceOnUse">
+      <path fill="#96bdff" opacity=".55" d="M2 3h3v2H2zm7 0h3v2H9zm14 7h3v2h-3zm21-7h3v2h-3zm0 13h3v2h-3zm-28 0h3v2h-3z"/>
+      <path fill="#ffc559" d="M16 3h3v2h-3zm7 0h3v2h-3zm-14 7h3v2H9zm21 0h3v2h-3zm7 0h3v2h-3zm-7 6h3v2h-3z"/>
+    </pattern>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#081a3c" stop-opacity="0"/><stop offset=".9" stop-color="#030e20"/>
+    </linearGradient>
+    <path id="city" d="M0 64H12V53H28V61H45V44H48V40H62V44H66V58H79V50H90V69H98V64H109V57H127V25H133V22H142V25H148V60H151V34H171V67H188V59H202V65H231V56H242V45H257V42H263V65H282V60H301V70H319V57H337V33H342V28H361V33H365V54H371V42H394V60H400V52H414V67H433V62H447V47H461V39H466V47H468V62H488V51H501V64H515V31H520V28H534V31H538V53H550V69H567V64H585V56H593V49H608V64H620V120H0Z"/>
+  </defs>
+  <use href="#city" fill="#0f3472" transform="translate(620 -12) scale(-1 1)"/>
+  <use href="#city" fill="#051434"/>
+  <use href="#city" fill="url(#windows)"/>
+  <path fill="url(#night)" d="M0 20H620V120H0Z"/>
+</svg>

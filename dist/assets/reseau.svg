@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-500 -305 1000 820" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="steel" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#548ce9"/><stop offset=".53" stop-color="#2457aa"/><stop offset="1" stop-color="#051734"/>
+    </linearGradient>
+    <linearGradient id="current">
+      <stop stop-color="#145aff" stop-opacity="0"/><stop offset=".4" stop-color="#50acff"/>
+      <stop offset=".56" stop-color="#8bdcff"/><stop offset="1" stop-color="#337dff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff9d7"/><stop offset=".17" stop-color="#ffd05f"/>
+      <stop offset=".38" stop-color="#ffb93e" stop-opacity=".45"/><stop offset="1" stop-color="#ffae22" stop-opacity="0"/>
+    </radialGradient>
+    <g id="bulb" stroke="none">
+      <circle r="11" fill="url(#light)"/><circle r="2" fill="#ffffcd"/>
+    </g>
+    <g id="insulator" stroke="#598cdf" stroke-width="1.6">
+      <path d="M0 0V19M-2 4H2M-2 7H2M-2 10H2M-2 13H2M-2 16H2"/>
+      <use href="#bulb" y="19"/>
+    </g>
+    <g id="wing">
+      <path stroke-width="2.8" d="M0 0L9 37 15 144 20 208 30 272 47 353 72 448M9 37L56 58H10M12 91L72 112H13M16 145L83 166H17"/>
+      <path stroke-width="1.6" d="M11 58L21 43 32 58 40 51 49 58M12 112L25 96 37 112 48 104 58 112 64 109M17 166L30 150 41 166 52 157 65 166 71 163M0 14L8 37H0L10 58H0L12 91H0L14 112H0L16 145H0L17 166H0L20 208H0L25 242H0L30 272H0L38 313H0L47 353H0L58 398H0M0 398L37 448H72L24 379 38 313M47 353L0 398M58 398L0 353M0 353L38 313M0 313L30 272M0 272L25 242M0 242L20 208M0 208L17 166M0 166L16 145M0 145L14 112M0 112L12 91M0 91L10 58M0 58L8 37M0 37L5 22"/>
+      <path stroke-width="1.4" d="M37 448L65 426 17 388M72 448L32 415 47 353M0 0V398"/>
+    </g>
+    <g id="tower">
+      <g stroke="url(#steel)"><use href="#wing"/><use href="#wing" transform="scale(-1 1)"/></g>
+      <use href="#insulator" x="-53" y="58"/><use href="#insulator" x="53" y="58"/>
+      <use href="#insulator" x="-69" y="112"/><use href="#insulator" x="69" y="112"/>
+      <use href="#insulator" x="-80" y="166"/><use href="#insulator" x="80" y="166"/>
+      <use href="#bulb"/>
+    </g>
+    <path id="lines" d="M-500-357Q-220-75-53 77Q123 259 484 173M-500-248Q-228-47-69 131Q133 335 484 205M-500-142Q-236-4-80 185Q125 379 484 236M-500-290Q-161-30 53 77Q231 167 500 165M-500-184Q-126 50 69 131Q250 210 500 195M-500-86Q-120 118 80 185Q252 251 500 228"/>
+    <filter id="bloom" x="-20%" y="-25%" width="140%" height="150%"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <path stroke="#3569ad" stroke-width="1" d="M-500-405Q-200-103 0 0Q210 130 500 118"/>
+  <use href="#lines" stroke="#1373ff" stroke-width="5" filter="url(#bloom)" opacity=".62"/>
+  <use href="#lines" stroke="url(#current)" stroke-width="1.35"/>
+  <use href="#tower"/>
+</svg>

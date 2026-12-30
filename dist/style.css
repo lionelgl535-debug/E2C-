@@ -325,7 +325,7 @@ main.overview #checkout[data-step]{display:grid;grid-template-columns:1fr auto;p
 .supply-icon{background:#fff;border-radius:10px;color:#174998;display:grid;place-items:center;flex:0 0 46px;height:46px}
 .supply-icon svg{width:28px;height:28px}
 .supply h3{font-size:18px}
-.supply small,.recent small,.payment-progress,.totals,.overview .privacy{font-size:14px;color:#526384}
+.supply small,.recent small,.payment-progress,.overview .privacy{font-size:14px;color:#526384}
 .payment-progress{margin-top:13px}
 .account-card progress{display:block;appearance:none;height:6px;width:100%;border:0;border-radius:5px;background:#d9e5f6;margin:7px 0 12px;overflow:hidden;color:#1e56af}
 .account-card progress::-webkit-progress-bar{background:#d9e5f6}
@@ -333,28 +333,30 @@ main.overview #checkout[data-step]{display:grid;grid-template-columns:1fr auto;p
 .account-card progress::-moz-progress-bar{background:#1e56af;border-radius:5px}
 .account-card .row{font-size:15px;padding:8px 0;gap:8px}
 .account-card .row+.row{border-top:1px solid #d9e3f2}
-.account-card .row strong,.recent strong,.totals strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.account-card .row strong,.recent strong{white-space:nowrap;font-variant-numeric:tabular-nums}
 .account-card .remaining{font-weight:650;padding:11px 0 0}
-.remaining strong,.totals strong{color:#10397e;font-size:21px;font-weight:700}
+.remaining strong{color:#10397e;font-size:21px;font-weight:700}
 .bill-summary>.link{margin:5px 0 11px}
 .overview .primary,.settled{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:7px;font-weight:650;width:100%}
 .overview .primary{background:#ffd351}
 .overview .primary:hover{background:#ffc632}
 .settled{background:#e9fbf0;color:#167345;gap:8px;text-align:center}
-.totals{display:flex;flex-wrap:wrap;gap:10px 28px;border-bottom:1px solid #dce4f2;padding:3px 0 18px;margin-bottom:17px}
-.totals strong{display:block;margin-top:4px}
-.recent{padding:0;margin:4px 0 10px;list-style:none}
-.recent li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:13px 0 10px;border-bottom:1px solid #dce4f2}
-.recent li>div:last-child{text-align:right;flex:none}
-.recent small,.recent strong{display:block}
-.recent small{margin-top:6px}
+.invoice-heading,.invoice-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.invoice-heading{padding:0 0 10px;border-bottom:1px solid #dce4f2}
+.invoice-heading span{background:#e9f7ef;color:#146642;font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px}
+.recent{list-style:none;margin:0 0 6px;padding:0 12px 0 0;max-height:336px;overflow:auto;scrollbar-width:thin;scrollbar-color:#a6bcdf #f2f6fd;border-bottom:1px solid #dce4f2}
+.recent li{padding:9px 0 6px}
+.recent li+li{border-top:1px solid #e1e9f4}
 .recent strong{font-weight:600}
-.recent li>div:first-child strong{white-space:normal}
-.recent .link{gap:4px;font-size:13px}
+.invoice-line strong:first-child{white-space:normal}
+.recent small{display:block;font-size:13px}
+.recent .paid-date{color:#14704b}
+.recent .unpaid{color:#995019;line-height:27px}
+.recent .link{gap:4px;font-size:13px;white-space:nowrap;flex:none}
 .recent .link:disabled{opacity:.6;cursor:progress}
-.no-payments{text-align:center;padding:32px 12px;color:#15376a}
-.no-payments svg{display:block;color:#2b5aa7;width:56px;height:56px;padding:13px;border-radius:50%;background:#f0f5ff;margin:0 auto 12px}
-.no-payments p{max-width:270px;margin:5px auto 0;font-size:14px;color:#526384}
+.recent :focus-visible{outline-offset:-2px}
+.recent details{border:0;padding:4px 0;margin:0;color:#164d9f;font-size:13px}
+.recent summary{padding:4px 0}
 .overview .privacy{margin:0 0 0 var(--gutter);justify-self:start}
 .overview nav{margin:0 var(--gutter) 0 0;padding:10px 0;font-size:14px}
 @media(max-width:800px){
@@ -370,21 +372,20 @@ main.overview #checkout[data-step]{display:grid;grid-template-columns:1fr auto;p
   .overview h2{font-size:21px;margin-bottom:12px}
   .overview .privacy,.overview nav{margin:0 auto}
   .overview .privacy{font-size:12px;margin-top:14px}
-  .no-payments{padding:17px 0 4px}
+  .recent{max-height:none;padding:0}
+  .recent .link{min-height:36px}
+  .invoice-heading h3{font-size:16px}
   .account-card{padding:15px}
   .account-card .row,.recent li{font-size:14px}
-  .supply small,.recent small,.payment-progress,.totals{font-size:13px}
-  .totals{gap:8px 18px}
-  .totals strong,.remaining strong{font-size:19px}
+  .supply small,.recent small,.payment-progress{font-size:13px}
+  .remaining strong{font-size:19px}
 }
 @media(max-width:420px){
   .welcome{background-position:center,center,calc(100% + 15px) 26%,center}
   .welcome h1{max-width:66%}
   .welcome p{font-size:12px}
   .welcome strong{margin-left:2px}
-  .totals{justify-content:space-between;gap:5px}
-  .totals>div{max-width:50%}
-  .totals strong,.remaining strong{font-size:17px}
+  .remaining strong{font-size:17px}
   .supply small{font-size:12px}
   .recent small{font-size:12px}
   .account-card .row{font-size:13px}

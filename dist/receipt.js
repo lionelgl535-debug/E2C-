@@ -50,6 +50,7 @@ async function receiptPDF(record, english) {
   text(tr('RÈGLEMENT SIMULÉ','SIMULATED PAYMENT'),x1,370,13,bold);
   text(record.operator,x1,401,13,bold);
   text('Mobile Money',x1,422);
+  if (record.billLabel) text(record.billLabel,x1,449,12,bold);
   text(tr('Montant versé','Payment amount'),268,370,13);
   end(record.amount,x2,370,13);
   text(record.feeLabel,268,401,13);

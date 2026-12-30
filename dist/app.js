@@ -65,37 +65,19 @@ function connectionForm() {
     </form>`;
 }
 function allReceipts() {
-  return state.receipts.concat(billing.archive.map(item => item.receipt));
+  return state.receipts.concat(billing.archive).sort((a,b) => b.date - a.date);
 }
-function invoiceHistory() {
-  const bills = state.bills.slice().reverse().concat(billing.archive.map(item => item.bill)).slice(0,12);
-  const byBill = new Map(bills.map(bill => [bill.id, []]));
-  allReceipts().forEach((receipt,index) => {
-    for (const part of receipt.parts) byBill.get(part.id)?.push({receipt,index,part});
-  });
-  return bills.map(bill => ({bill,payments:byBill.get(bill.id)}));
-}
-function invoiceRow({bill,payments}) {
-  const label = period(bill);
-  const format = new Intl.DateTimeFormat(t('fr-FR','en-GB'), {
-    dateStyle:'medium',timeZone:'Africa/Brazzaville'
-  });
-  const line = ({receipt,index,part}) => {
-    const day = format.format(receipt.date);
-    const caption = part.due ? money(part.payment)+t(' le ',' on ')+day : t('Payée le ','Paid on ')+day;
-    return `<div class="invoice-line">
-      <small class="${part.due?'installment':'paid-date'}">${caption}</small>
-      <button type="button" class="link" data-action="pdf" data-index="${index}"
-        aria-label="${t('Reçu PDF','PDF receipt')} · ${label} · ${day} · ${money(part.payment)}">
-        ${icon('document')}${t('Reçu PDF','PDF receipt')}</button>
-    </div>`;
-  };
+function paymentRow(receipt,index) {
+  const when = date(receipt.date);
+  const amount = money(receipt.amount);
   return `<li>
-    <div class="invoice-line"><strong>${label}</strong><strong>${money(bill.amount)}</strong></div>
-    ${!payments.length ? '<small class="unpaid">'+t('Non payée','Unpaid')+'</small>' : line(payments[0])}
-    ${payments.length && bill.due ? '<small class="unpaid">'+t('Reste à payer ','Remaining ')+money(bill.due)+'</small>' : ''}
-    ${payments.length>1 ? `<details><summary>${t('Versements précédents','Previous payments')} (${payments.length-1})</summary>
-      ${payments.slice(1).map(line).join('')}</details>` : ''}
+    <div class="payment-line"><strong>${when}</strong><strong>${amount}</strong></div>
+    <div class="payment-line">
+      <small>${networks[receipt.network]}</small>
+      <button type="button" class="link" data-action="pdf" data-index="${index}"
+        aria-label="${t('Reçu PDF','PDF receipt')} · ${when} · ${amount}">
+        ${icon('document')}${t('Reçu PDF','PDF receipt')}</button>
+    </div>
   </li>`;
 }
 function overview() {
@@ -104,8 +86,7 @@ function overview() {
   const ratio = paid / billing.initial;
   const percent = due ? Math.min(99,Math.round(ratio*100)) : 100;
   const fullName = customer.firstName+' '+customer.surname[0]+customer.surname.slice(1).toLowerCase();
-  const history = invoiceHistory();
-  const settled = history.filter(item=>!item.bill.due).length;
+  const receipts = allReceipts();
   const progressLabel = t('Progression du paiement','Payment progress');
   return `<header class="welcome">
     <span>${t('Mon espace E²C','My E²C account')}</span>
@@ -133,12 +114,9 @@ function overview() {
     </section>
     <section class="transactions">
       <h2>${t('Mes transactions','My transactions')}</h2>
-      <div class="invoice-heading">
-        <h3 id="recent-title">${t('12 dernières factures','Last 12 bills')}</h3>
-        <span>${settled} ${t('soldées','paid')}</span>
-      </div>
-      <ul class="recent" tabindex="0" aria-labelledby="recent-title">${history.map(invoiceRow).join('')}</ul>
-      ${action('history',t('Voir tous les versements','View all payments')+' ('+allReceipts().length+')')}
+      <h3 id="recent-title">${t('12 derniers versements','Last 12 payments')}</h3>
+      <ul class="recent" tabindex="0" aria-labelledby="recent-title">${receipts.slice(0,12).map(paymentRow).join('')}</ul>
+      ${action('history',t('Voir tous les versements','View all payments')+' ('+receipts.length+')')}
       <p id="pdf-error" class="error" role="alert"></p>
       ${!saved?'<p class="error">'+t('Les versements seront perdus à la fermeture de cette page.','Payments will be lost when this page closes.')+'</p>':''}
     </section>

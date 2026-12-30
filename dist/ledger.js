@@ -7,8 +7,7 @@ const billing = (() => {
     { id:'20251200000003', name:'Nov. – déc. 2025', amount:46266 },
     { id:'20260200000001', name:'Janv. – févr. 2026', amount:15867 }
   ];
-  // These eight earlier bills were settled before the opening balance of the demo.
-  // Their receipts are fixed and never replayed against the four open invoices.
+  // Historical demo payments predate the opening balance and are never replayed.
   const archive = [
     ['202506','Mai – juin 2025','May – Jun 2025',14750,'2025-07-08T09:15','mtn'],
     ['202504','Mars – avr. 2025','Mar – Apr 2025',13200,'2025-05-12T14:28','airtel'],
@@ -17,15 +16,17 @@ const billing = (() => {
     ['202410','Sept. – oct. 2024','Sep – Oct 2024',12450,'2024-11-07T16:04','airtel'],
     ['202408','Juil. – août 2024','Jul – Aug 2024',12700,'2024-09-10T08:36','mtn'],
     ['202406','Mai – juin 2024','May – Jun 2024',14340,'2024-07-05T12:30','airtel'],
-    ['202404','Mars – avr. 2024','Mar – Apr 2024',11800,'2024-05-08T13:18','mtn']
+    ['202404','Mars – avr. 2024','Mar – Apr 2024',11800,'2024-05-08T13:18','mtn'],
+    ['202402','Janv. – févr. 2024','Jan – Feb 2024',15280,'2024-03-07T10:05','airtel'],
+    ['202312','Nov. – déc. 2023','Nov – Dec 2023',13600,'2024-01-10T15:12','mtn'],
+    ['202310','Sept. – oct. 2023','Sep – Oct 2023',12950,'2023-11-09T08:25','mtn'],
+    ['202308','Juil. – août 2023','Jul – Aug 2023',14100,'2023-09-04T12:50','airtel']
   ].map(([code,name,en,amount,paidAt,network]) => {
     const id = code+'00000001';
-    const bill = {id,name,en,amount,due:0};
     const fee = Math.round(amount * feeBps / 10000);
-    const receipt = {date:Date.parse(paidAt+':00+01:00'),network,amount,fee,total:amount+fee,
+    return {date:Date.parse(paidAt+':00+01:00'),network,amount,fee,total:amount+fee,
       number:Number(code),target:id,parts:[{id,name,en,payment:amount,due:0}],
       before:{period:amount,arrears:0,due:amount},balance:{period:0,arrears:0,due:0}};
-    return {bill,receipt};
   });
   const current = invoices.at(-1).id;
   const sum = (items, prop) => items.reduce((n, item) => n + item[prop], 0);

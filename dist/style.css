@@ -341,22 +341,17 @@ main.overview #checkout[data-step]{display:grid;grid-template-columns:1fr auto;p
 .overview .primary{background:#ffd351}
 .overview .primary:hover{background:#ffc632}
 .settled{background:#e9fbf0;color:#167345;gap:8px;text-align:center}
-.invoice-heading,.invoice-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.invoice-heading{padding:0 0 10px;border-bottom:1px solid #dce4f2}
-.invoice-heading span{background:#e9f7ef;color:#146642;font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px}
+.payment-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#recent-title{padding:0 0 10px;border-bottom:1px solid #dce4f2}
 .recent{list-style:none;margin:0 0 6px;padding:0 12px 0 0;max-height:336px;overflow:auto;scrollbar-width:thin;scrollbar-color:#a6bcdf #f2f6fd;border-bottom:1px solid #dce4f2}
 .recent li{padding:9px 0 6px}
 .recent li+li{border-top:1px solid #e1e9f4}
 .recent strong{font-weight:600}
-.invoice-line strong:first-child{white-space:normal}
+.payment-line strong:first-child{white-space:normal}
 .recent small{display:block;font-size:13px}
-.recent .paid-date{color:#14704b}
-.recent .unpaid{color:#995019;line-height:27px}
 .recent .link{gap:4px;font-size:13px;white-space:nowrap;flex:none}
 .recent .link:disabled{opacity:.6;cursor:progress}
 .recent :focus-visible{outline-offset:-2px}
-.recent details{border:0;padding:4px 0;margin:0;color:#164d9f;font-size:13px}
-.recent summary{padding:4px 0}
 .overview .privacy{margin:0 0 0 var(--gutter);justify-self:start}
 .overview nav{margin:0 var(--gutter) 0 0;padding:10px 0;font-size:14px}
 @media(max-width:800px){
@@ -374,7 +369,7 @@ main.overview #checkout[data-step]{display:grid;grid-template-columns:1fr auto;p
   .overview .privacy{font-size:12px;margin-top:14px}
   .recent{max-height:none;padding:0}
   .recent .link{min-height:36px}
-  .invoice-heading h3{font-size:16px}
+  #recent-title{font-size:16px}
   .account-card{padding:15px}
   .account-card .row,.recent li{font-size:14px}
   .supply small,.recent small,.payment-progress{font-size:13px}

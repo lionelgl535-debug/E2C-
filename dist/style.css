@@ -8,7 +8,7 @@ a,button{color:var(--blue);font-weight:600;text-decoration:none}
 button,select,input{font:inherit}
 button,select,summary{cursor:pointer}
 button{border:0;padding:0;background:none;font-weight:600;transition:background .16s,color .16s}
-a:hover,button.link:hover,nav button:hover{text-decoration:underline;text-underline-offset:4px;color:#082999}
+a:hover,button.link:hover{text-decoration:underline;text-underline-offset:4px;color:#082999}
 :focus-visible{outline:3px solid #5294ff;outline-offset:3px}
 .decor{
   position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none;
@@ -74,13 +74,8 @@ main{display:grid;grid-template-columns:48% 52%;background:white;overflow:hidden
 }
 #help{color:inherit;font-size:14px;min-height:40px;min-width:40px}
 #help:hover{text-decoration:underline;text-underline-offset:4px}
-nav{display:flex;align-items:center;justify-content:center;margin-top:auto;padding-top:20px;gap:15px;font-size:16px}
-nav span{height:17px;width:1px;background:#d1d8e5}
-nav button{font-weight:600;color:#113d9e;line-height:22px;min-height:38px}
-nav button:last-child{background:#eef3fb;padding:8px 15px;border-radius:5px}
-nav button:last-child:hover,.chip:hover{background:#dee6ff}
+.chip:hover{background:#dee6ff}
 .chip{background:var(--tint);padding:8px 15px;border-radius:5px}
-.account-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px}
 .kicker{color:var(--blue);margin:21px 0 23px}
 .language{display:flex;align-items:center;gap:6px;position:relative;color:inherit;font-size:13px}
 .language select{font-size:13px;font-weight:650;background:transparent;color:inherit;border:0;appearance:none;padding:4px 18px 4px 23px;min-height:38px}
@@ -247,8 +242,6 @@ dialog:has(#recover) .dialog-head button:hover{background:#e3ebfb}
     mask-image:linear-gradient(to bottom,black,transparent 76px);opacity:.55;
   }
   .tools{gap:10px;padding-block-end:5px}
-  nav{font-size:14px;gap:10px;padding-top:16px}
-  nav button:last-child{padding:7px 11px}
   .kicker,#checkout:not([data-step="1"]) .kicker{margin:13px 0 16px}
   .kicker>span{font-size:10px}
   #steps{font-size:10px}
@@ -300,8 +293,7 @@ dialog:has(#recover) .dialog-head button:hover{background:#e3ebfb}
 .page:has(.overview){width:min(1040px,94vw)}
 main.overview{display:block;min-height:auto;border-radius:13px;color:#0a204d}
 .overview .poster,.overview #steps,.overview .kicker,.overview #checkout::before{display:none}
-main.overview #checkout[data-step]{display:grid;grid-template-columns:1fr auto;padding:0;--gutter:clamp(26px,4vw,42px)}
-.overview #stage{grid-column:1/-1;min-width:0}
+main.overview #checkout[data-step]{padding:0;--gutter:clamp(26px,4vw,42px)}
 .welcome{
   background:linear-gradient(90deg,#071d49 0%,#0b2859 47%,transparent 82%),
     linear-gradient(90deg,#0b2859 calc(100% - 315px),transparent calc(100% - 100px)),
@@ -352,11 +344,10 @@ main.overview #checkout[data-step]{display:grid;grid-template-columns:1fr auto;p
 .recent .link{gap:4px;font-size:13px;white-space:nowrap;flex:none}
 .recent .link:disabled{opacity:.6;cursor:progress}
 .recent :focus-visible{outline-offset:-2px}
-.overview .privacy{margin:0 0 0 var(--gutter);justify-self:start}
-.overview nav{margin:0 var(--gutter) 0 0;padding:10px 0;font-size:14px}
+.overview .privacy{margin:15px auto}
 @media(max-width:800px){
   .page:has(.overview){width:min(94vw,580px)}
-  main.overview #checkout[data-step]{--gutter:clamp(16px,5vw,26px);display:flex}
+  main.overview #checkout[data-step]{--gutter:clamp(16px,5vw,26px)}
   .welcome{padding-block:20px;background-size:auto,auto,210px auto,auto;
     background-image:linear-gradient(90deg,#071d49,rgba(8,32,76,.85) 53%,transparent 89%),
       linear-gradient(90deg,#0b2859 calc(100% - 216px),transparent 100%),url("assets/energie.jpg"),none}
@@ -365,8 +356,7 @@ main.overview #checkout[data-step]{display:grid;grid-template-columns:1fr auto;p
   .welcome p{font-size:13px}
   .overview-columns{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:20px}
   .overview h2{font-size:21px;margin-bottom:12px}
-  .overview .privacy,.overview nav{margin:0 auto}
-  .overview .privacy{font-size:12px;margin-top:14px}
+  .overview .privacy{font-size:12px}
   .recent{max-height:none;padding:0}
   .recent .link{min-height:36px}
   #recent-title{font-size:16px}

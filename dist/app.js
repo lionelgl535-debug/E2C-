@@ -233,36 +233,6 @@ function confirmation() {
       ${next(t('Simuler le versement','Simulate payment'))}
     </form>`;
 }
-// This session uses only the built-in fictional subscriber.
-let signedIn = false;
-function accountNav() {
-  const nav = $('nav');
-  nav.setAttribute('aria-label',t('Espace client','Customer area'));
-  const buttons = signedIn
-    ? [['history',t('Mes versements','My payments')],['account',t('Mon compte','My account')]]
-    : [['login',t('Me connecter','Sign in')],['signup',t('M’inscrire','Sign up')]];
-  nav.innerHTML = buttons.map(([id,label])=>action(id,label,'account-button'))
-    .join('<span aria-hidden="true"></span>');
-}
-function accountDialog(mode) {
-  const signup = mode==='signup';
-  const title = signedIn ? t('Mon compte','My account') :
-    signup ? t('M’inscrire','Sign up') : t('Me connecter','Sign in');
-  const message = signedIn
-    ? t('Vous utilisez le compte de démonstration.','You are using the demo account.')
-    : signup
-      ? t('Essayez l’inscription avec ce branchement fictif. Aucun compte réel ne sera créé.','Try signing up with this sample connection. No real account will be created.')
-      : t('Utilisez le compte de démonstration pour consulter votre solde et vos reçus.','Use the demo account to view your balance and receipts.');
-  const primary = signedIn ? action('continue',t('Voir mon solde','View my balance'),'primary')
-    : action('start-demo',signup ? t('Simuler mon inscription','Simulate sign-up') : t('Me connecter en démo','Sign in to demo'),'primary');
-  show(title, `<p>${message}</p>
-    ${row(t('Client fictif','Demo customer'),customerName)}
-    ${row(t('N° branchement','Connection number'),example)}
-    ${primary}
-    <div class="account-links">${action('history',t('Mes versements','My payments'))}
-      ${action('faq',t('Assistance','Support'))}</div>
-    ${signedIn ? action('logout',t('Me déconnecter','Sign out')) : ''}`);
-}
 function render(to, focus=true) {
   modal.close();
   releaseReceipt();
@@ -274,7 +244,6 @@ function render(to, focus=true) {
   document.documentElement.lang = $('#lang').value;
   document.title = t('E²C · Démo','E²C · Demo');
   $('#slogan').innerHTML = t('Votre<br>énergie<br><em>à portée<br>de main !</em>', 'Power<br>at your<br><em>fingertips!</em>');
-  accountNav();
   $('#help').textContent = t('Aide','Help');
   $('#category').textContent = t('Paiement en ligne · Démo','Online payment · Demo');
   $('.privacy span').textContent = t('Démonstration · Aucun débit réel','Demo · No real charges');
@@ -562,21 +531,6 @@ document.addEventListener('click', event => {
   if (!trigger) return;
   switch (trigger.dataset.action) {
     case 'close': modal.close(); break;
-    case 'login':
-    case 'signup':
-    case 'account': accountDialog(trigger.dataset.action); break;
-    case 'start-demo':
-      signedIn = true;
-      if (step===1) { loadPayments(); resetForm(); }
-      else { accountNav(); accountDialog('account'); }
-      break;
-    case 'logout':
-      signedIn = false;
-      amount = network = '';
-      target = 'all';
-      render(1);
-      $('#connection').value = '';
-      break;
     case 'recover': recoverConnection(); break;
     case 'use-phone':
       $('#phone').value = demoPhone;

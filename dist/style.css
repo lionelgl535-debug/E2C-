@@ -337,11 +337,9 @@ main.overview #checkout[data-step]{display:grid;grid-template-columns:1fr auto;p
 .account-card .remaining{font-weight:650;padding:11px 0 0}
 .remaining strong,.totals strong{color:#10397e;font-size:21px;font-weight:700}
 .bill-summary>.link{margin:5px 0 11px}
-.overview .primary,.change-connection,.settled{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:7px;font-weight:650;width:100%}
+.overview .primary,.settled{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:7px;font-weight:650;width:100%}
 .overview .primary{background:#ffd351}
 .overview .primary:hover{background:#ffc632}
-.change-connection{border:1px solid #bccfee;margin-top:10px;color:#113b84}
-.change-connection:hover{background:#f2f6fd}
 .settled{background:#e9fbf0;color:#167345;gap:8px;text-align:center}
 .totals{display:flex;flex-wrap:wrap;gap:10px 28px;border-bottom:1px solid #dce4f2;padding:3px 0 18px;margin-bottom:17px}
 .totals strong{display:block;margin-top:4px}

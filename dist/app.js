@@ -111,7 +111,6 @@ function overview() {
       ${action('bills',t('Voir le détail des factures','View bill details'))}
       ${due ? action('pay',t('Payer ma facture','Pay my bill'),'primary')
         : '<div class="settled">'+icon('check')+t('Toutes vos factures sont soldées.','All your bills are paid.')+'</div>'}
-      ${action('lookup',t('Changer de branchement','Change connection'),'change-connection')}
     </section>
     <section class="transactions">
       <h2>${t('Mes transactions','My transactions')}</h2>
@@ -596,7 +595,6 @@ document.addEventListener('click', event => {
       $('#error').textContent = '';
       $('#connection').focus();
       break;
-    case 'lookup': render(1); $('#connection').focus(); break;
     case 'pay':
     case 'modify': render(2); break;
     case 'pdf': downloadRecent(trigger); break;

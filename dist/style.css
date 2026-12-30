@@ -295,3 +295,99 @@ dialog:has(#recover) .dialog-head button:hover{background:#e3ebfb}
   #target{font-size:13px}
   .operator{padding:6px;font-size:11px}
 }
+
+/* The account summary takes the full width before entering a payment. */
+.page:has(.overview){width:min(1040px,94vw)}
+main.overview{display:block;min-height:auto;border-radius:13px;color:#0a204d}
+.overview .poster,.overview #steps,.overview .kicker,.overview #checkout::before{display:none}
+main.overview #checkout[data-step]{display:grid;grid-template-columns:1fr auto;padding:0;--gutter:clamp(26px,4vw,42px)}
+.overview #stage{grid-column:1/-1;min-width:0}
+.welcome{
+  background:linear-gradient(90deg,#071d49 0%,#0b2859 47%,transparent 82%),
+    linear-gradient(90deg,#0b2859 calc(100% - 315px),transparent calc(100% - 100px)),
+    url("assets/energie.jpg") right 31% / 310px auto no-repeat,#0b2859;
+  color:#fff;padding:22px var(--gutter) 23px;
+}
+.welcome>span{color:#ffda4c;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.15em}
+.welcome h1{font-size:clamp(27px,3vw,34px);color:inherit;margin:7px 0 8px;line-height:1.12}
+.welcome p{color:#d6e5fd;margin:0;font-size:15px}
+.welcome strong{color:white;margin-left:6px;white-space:nowrap}
+.overview-columns{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5.5vw,64px);
+  margin:0 var(--gutter);padding:22px 0 19px;border-bottom:1px solid #dce4f2;
+}
+.overview h2{font-size:23px;line-height:1.25;margin:0 0 16px}
+.overview h3{font-size:17px;font-weight:650;margin:0}
+.overview .link{font-size:14px;color:#164d9f;text-decoration-color:currentColor;min-height:30px}
+.overview .link:hover{color:#081f5d}
+.account-card{background:#f2f6fd;border-radius:11px;padding:17px 20px 15px}
+.supply{display:flex;align-items:center;gap:13px}
+.supply-icon{background:#fff;border-radius:10px;color:#174998;display:grid;place-items:center;flex:0 0 46px;height:46px}
+.supply-icon svg{width:28px;height:28px}
+.supply h3{font-size:18px}
+.supply small,.recent small,.payment-progress,.totals,.overview .privacy{font-size:14px;color:#526384}
+.payment-progress{margin-top:13px}
+.account-card progress{display:block;appearance:none;height:6px;width:100%;border:0;border-radius:5px;background:#d9e5f6;margin:7px 0 12px;overflow:hidden;color:#1e56af}
+.account-card progress::-webkit-progress-bar{background:#d9e5f6}
+.account-card progress::-webkit-progress-value{background:#1e56af;border-radius:5px}
+.account-card progress::-moz-progress-bar{background:#1e56af;border-radius:5px}
+.account-card .row{font-size:15px;padding:8px 0;gap:8px}
+.account-card .row+.row{border-top:1px solid #d9e3f2}
+.account-card .row strong,.recent strong,.totals strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.account-card .remaining{font-weight:650;padding:11px 0 0}
+.remaining strong,.totals strong{color:#10397e;font-size:21px;font-weight:700}
+.bill-summary>.link{margin:5px 0 11px}
+.overview .primary,.change-connection,.settled{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:7px;font-weight:650;width:100%}
+.overview .primary{background:#ffd351}
+.overview .primary:hover{background:#ffc632}
+.change-connection{border:1px solid #bccfee;margin-top:10px;color:#113b84}
+.change-connection:hover{background:#f2f6fd}
+.settled{background:#e9fbf0;color:#167345;gap:8px;text-align:center}
+.totals{display:flex;flex-wrap:wrap;gap:10px 28px;border-bottom:1px solid #dce4f2;padding:3px 0 18px;margin-bottom:17px}
+.totals strong{display:block;margin-top:4px}
+.recent{padding:0;margin:4px 0 10px;list-style:none}
+.recent li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:13px 0 10px;border-bottom:1px solid #dce4f2}
+.recent li>div:last-child{text-align:right;flex:none}
+.recent small,.recent strong{display:block}
+.recent small{margin-top:6px}
+.recent strong{font-weight:600}
+.recent li>div:first-child strong{white-space:normal}
+.recent .link{gap:4px;font-size:13px}
+.recent .link:disabled{opacity:.6;cursor:progress}
+.no-payments{text-align:center;padding:32px 12px;color:#15376a}
+.no-payments svg{display:block;color:#2b5aa7;width:56px;height:56px;padding:13px;border-radius:50%;background:#f0f5ff;margin:0 auto 12px}
+.no-payments p{max-width:270px;margin:5px auto 0;font-size:14px;color:#526384}
+.overview .privacy{margin:0 0 0 var(--gutter);justify-self:start}
+.overview nav{margin:0 var(--gutter) 0 0;padding:10px 0;font-size:14px}
+@media(max-width:800px){
+  .page:has(.overview){width:min(94vw,580px)}
+  main.overview #checkout[data-step]{--gutter:clamp(16px,5vw,26px);display:flex}
+  .welcome{padding-block:20px;background-size:auto,auto,210px auto,auto;
+    background-image:linear-gradient(90deg,#071d49,rgba(8,32,76,.85) 53%,transparent 89%),
+      linear-gradient(90deg,#0b2859 calc(100% - 216px),transparent 100%),url("assets/energie.jpg"),none}
+  .welcome>span{font-size:11px}
+  .welcome h1{font-size:clamp(22px,5.5vw,27px);max-width:73%;text-wrap:balance}
+  .welcome p{font-size:13px}
+  .overview-columns{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:20px}
+  .overview h2{font-size:21px;margin-bottom:12px}
+  .overview .privacy,.overview nav{margin:0 auto}
+  .overview .privacy{font-size:12px;margin-top:14px}
+  .no-payments{padding:17px 0 4px}
+  .account-card{padding:15px}
+  .account-card .row,.recent li{font-size:14px}
+  .supply small,.recent small,.payment-progress,.totals{font-size:13px}
+  .totals{gap:8px 18px}
+  .totals strong,.remaining strong{font-size:19px}
+}
+@media(max-width:420px){
+  .welcome{background-position:center,center,calc(100% + 15px) 26%,center}
+  .welcome h1{max-width:66%}
+  .welcome p{font-size:12px}
+  .welcome strong{margin-left:2px}
+  .totals{justify-content:space-between;gap:5px}
+  .totals>div{max-width:50%}
+  .totals strong,.remaining strong{font-size:17px}
+  .supply small{font-size:12px}
+  .recent small{font-size:12px}
+  .account-card .row{font-size:13px}
+}

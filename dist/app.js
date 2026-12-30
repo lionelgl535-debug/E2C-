@@ -64,10 +64,99 @@ function connectionForm() {
       ${next()}
     </form>`;
 }
+function recentPayment(r, index) {
+  const label = r.target === billing.current ? t('Facture en cours','Current bill') :
+    r.target === 'arrears' ? t('Dettes antérieures','Arrears') :
+    r.target === 'all' ? t('Factures d’électricité','Electricity bills') : period(r.parts[0]);
+  const day = new Intl.DateTimeFormat(t('fr-FR','en-GB'), {
+    dateStyle:'medium',timeZone:'Africa/Brazzaville'
+  }).format(r.date);
+  return `<li>
+    <div><strong>${label}</strong><small>${day} · ${networks[r.network]}</small></div>
+    <div><strong>${money(r.amount)}</strong>
+      <button type="button" class="link" data-action="pdf" data-index="${index}"
+        aria-label="${t('Reçu PDF du versement','PDF receipt for payment')} ${r.number}">
+        ${icon('document')}${t('Reçu PDF','PDF receipt')}</button>
+    </div>
+  </li>`;
+}
+function overview() {
+  const {balance,receipts,bills} = state;
+  const {paid, due, arrears, period:current} = balance;
+  const ratio = paid / billing.initial;
+  const percent = due ? Math.min(99,Math.round(ratio*100)) : 100;
+  const fullName = customer.firstName+' '+customer.surname[0]+customer.surname.slice(1).toLowerCase();
+  const count = receipts.length;
+  const progressLabel = t('Progression du paiement','Payment progress');
+  return `<header class="welcome">
+    <span>${t('Mon espace E²C','My E²C account')}</span>
+    <h1 tabindex="-1">${t('Bonjour, ','Hello, ')}${fullName}</h1>
+    <p>${t('N° branchement','Connection no.')} <strong>${example}</strong></p>
+  </header>
+  <div class="overview-columns">
+    <section class="bill-summary">
+      <h2>${t('Mes factures','My bills')}</h2>
+      <div class="account-card">
+        <div class="supply">
+          <div class="supply-icon">${icon('energy')}</div>
+          <div><h3>${t('Électricité','Electricity')}</h3>
+            <small>${t('Basse tension','Low voltage')} · ${period(bills.at(-1))}</small></div>
+        </div>
+        <div class="between payment-progress"><span>${progressLabel}</span><strong>${percent} %</strong></div>
+        <progress aria-label="${progressLabel}" value="${paid}" max="${billing.initial}"></progress>
+        ${row(t('Facture en cours','Current bill'),money(current))}
+        ${row(t('Dettes antérieures','Arrears'),money(arrears))}
+        <div class="row remaining"><span>${t('Solde à payer','Balance due')}</span><strong>${money(due)}</strong></div>
+      </div>
+      ${action('bills',t('Voir le détail des factures','View bill details'))}
+      ${due ? action('pay',t('Payer ma facture','Pay my bill'),'primary')
+        : '<div class="settled">'+icon('check')+t('Toutes vos factures sont soldées.','All your bills are paid.')+'</div>'}
+      ${action('lookup',t('Changer de branchement','Change connection'),'change-connection')}
+    </section>
+    <section class="transactions">
+      <h2>${t('Mes transactions','My transactions')}</h2>
+      <div class="totals">
+        <div>${t('Versé sur les factures','Applied to bills')}<strong>${money(paid)}</strong></div>
+        <div>${t('Nombre de versements','Payments made')}<strong>${count}</strong></div>
+      </div>
+      <h3>${t('Derniers versements','Latest payments')}</h3>
+      ${count ? `<ul class="recent">${receipts.slice(0,3).map(recentPayment).join('')}</ul>
+        ${action('history',t('Voir toutes les transactions','View all transactions')+' ('+count+')')}` :
+        `<div class="no-payments">${icon('document')}
+          <strong>${t('Aucun versement pour le moment','No payments yet')}</strong>
+          <p>${t('Vos reçus PDF apparaîtront ici après votre premier versement.','Your PDF receipts will appear here after your first payment.')}</p></div>`}
+      <p id="pdf-error" class="error" role="alert"></p>
+      ${!saved?'<p class="error">'+t('Les versements seront perdus à la fermeture de cette page.','Payments will be lost when this page closes.')+'</p>':''}
+    </section>
+  </div>`;
+}
+async function downloadRecent(button) {
+  const entry = state.receipts[Number(button.dataset.index)];
+  if (!entry || button.disabled) return;
+  const errorBox = $('#pdf-error');
+  errorBox.textContent = '';
+  button.disabled = true;
+  try {
+    const record = receiptRecord(entry);
+    const url = await createReceiptURL(record);
+    if (button.isConnected) {
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = record.id+'.pdf';
+      document.body.append(link);
+      link.click();
+      link.remove();
+    }
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  } catch {
+    errorBox.textContent = t('PDF indisponible. Réessayez depuis « Mes versements ».','PDF unavailable. Try again from My payments.');
+  } finally { button.disabled = false; }
+}
+
 function balanceForm() {
   const {due, period:current, arrears} = state.balance;
   const option = (id, name, value) => `<option value="${id}" ${target===id?'selected':''}>${name} · ${money(value)}</option>`;
-  return `<div class="between subline"><span>${t('N° branchement', 'Connection no.')} ${example}</span>${action('lookup',t('Changer', 'Change'))}</div>
+  return `<div class="between subline"><span>${t('N° branchement', 'Connection no.')} ${example}</span>${action('continue',t('Mon espace', 'My account'))}</div>
     <div class="customer"><strong>${customerName}</strong><span>${t('Client fictif','Demo customer')}</span></div>
     <h1 class="balance-title" tabindex="-1"><span>${t('Solde à payer','Balance due')}</span>${money(due)}</h1>
     <div class="balances">${row(t('Facture en cours','Current bill'),money(current))}
@@ -198,6 +287,8 @@ function render(to, focus=true) {
   $('#category').textContent = t('Paiement en ligne · Démo','Online payment · Demo');
   $('.privacy span').textContent = t('Démonstration · Aucun débit réel','Demo · No real charges');
   $('.dialog-head button').setAttribute('aria-label',t('Fermer','Close'));
+  const summary = step === 'summary' && !unreadable;
+  $('main').classList.toggle('overview',summary);
   $('#checkout').dataset.step = step;
   const labels = t(['Mon branchement','Mon solde','Paiement','Fiche'],['Connection','Balance','Payment','Receipt']);
   $('#steps').innerHTML = labels.map((label,i)=>`<li ${i+1===step?'aria-current="step"':''} class="${i+1<=step?'active':''}">
@@ -208,7 +299,7 @@ function render(to, focus=true) {
   }
   stage.innerHTML = step===1 ? connectionForm() : unreadable ?
     `<h1 tabindex="-1">${t('Historique illisible','History unavailable')}</h1>${action('clear',t('Réinitialiser la démo','Reset demo'))}` :
-    step===2 ? balanceForm() : step===3 ? confirmation() : receiptSheet(selectedReceipt);
+    summary ? overview() : step===2 ? balanceForm() : step===3 ? confirmation() : receiptSheet(selectedReceipt);
   if (step === 4 && !unreadable) prepareDownload(receiptRecord(selectedReceipt));
   if ($('#connection')) $('#connection').value = connection;
   if ($('#wallet-phone')) {
@@ -224,7 +315,7 @@ function render(to, focus=true) {
 function resetForm() {
   amount = network = '';
   target = 'all';
-  render(2);
+  render('summary');
 }
 function bills() {
   const entry = bill => {
@@ -241,7 +332,7 @@ function bills() {
     <h3>${t('Dettes antérieures','Arrears')}</h3>
     ${state.bills.slice(0,-1).map(entry).join('')}
     <p>${t('Pour les versements groupés, la dette la plus ancienne est réglée en premier.','Grouped payments cover the oldest debt first.')}</p>
-    ${action('close',t('Revenir au paiement','Back to payment'),'primary')}`);
+    ${action('close',step==='summary'?t('Retour à mon espace','Back to my account'):t('Revenir au paiement','Back to payment'),'primary')}`);
 }
 function detail() {
   const charges = [[t('Consommation','Usage'),7362],[t('Droit à la consommation','Usage charge'),5100],
@@ -292,12 +383,16 @@ function receiptSheet(r) {
     <p id="pdf-error" class="error" role="alert"></p>
   </article>`;
 }
+async function createReceiptURL(record) {
+  const bytes = await receiptPDF(record, $('#lang').value === 'en');
+  return URL.createObjectURL(new Blob([bytes], {type:'application/pdf'}));
+}
 async function prepareDownload(record) {
   const link = $('#download-receipt');
   try {
-    const bytes = await receiptPDF(record, $('#lang').value === 'en');
-    if (!link.isConnected) return;
-    receiptURL = URL.createObjectURL(new Blob([bytes], {type:'application/pdf'}));
+    const url = await createReceiptURL(record);
+    if (!link.isConnected) { URL.revokeObjectURL(url); return; }
+    receiptURL = url;
     link.href = receiptURL;
     link.removeAttribute('aria-disabled');
   } catch {
@@ -386,10 +481,10 @@ modal.addEventListener('submit', event => {
 });
 function help() {
   const answers = [
-    [t('Comment essayer le paiement ?', 'How can I try it?'),t('Cliquez sur « Utiliser un exemple », puis sur « Continuer ». Sélectionnez les factures, saisissez un montant, vérifiez le solde puis entrez un numéro Mobile Money fictif ou sélectionnez un opérateur.', 'Choose “Use an example”, then “Continue”. Select bills, enter an amount, check the balance, then enter a demo Mobile Money number or select a provider.')],
+    [t('Comment essayer le paiement ?', 'How can I try it?'),t('Cliquez sur « Utiliser un exemple », puis sur « Continuer ». Dans « Mon espace », cliquez sur « Payer ma facture ». Sélectionnez les factures, saisissez un montant, vérifiez le solde puis entrez un numéro Mobile Money fictif ou sélectionnez un opérateur.', 'Choose “Use an example”, then “Continue”. Choose “Pay my bill”. Select bills, enter an amount, check the balance, then enter a demo Mobile Money number or select a provider.')],
     [t('Puis-je payer en plusieurs fois ?', 'Can I pay in instalments?'),t('Oui, dans la démonstration. Vous pouvez cibler une facture ou répartir votre versement sur plusieurs factures, de la plus ancienne à la plus récente.', 'Yes, in this demo you can select a single bill or pay several, starting with the oldest.')],
     [t('Puis-je payer ma vraie facture ici ?', 'Can I pay a real bill here?'),t('Non. Cette démonstration ne communique ni avec E²C ni avec les opérateurs. Contactez E²C pour un règlement réel.', 'No. This demo is not connected to E²C or payment providers. Contact E²C to pay a real bill.')],
-    [t('Comment retrouver mon reçu ?', 'How do I get my receipt?'),t('Cliquez sur « Me connecter » si nécessaire. Ouvrez « Mes versements », sélectionnez votre versement puis « Télécharger le reçu ».', 'Choose “Sign in” if needed. Open “My payments”, select a payment and choose “Download receipt”.')]
+    [t('Comment retrouver mon reçu ?', 'How do I get my receipt?'),t('Dans « Mon espace E²C », cliquez sur « Reçu PDF » ou retrouvez un ancien versement dans « Voir toutes les transactions ».', 'In “My E²C account”, choose “PDF receipt” or find an older payment under “View all transactions”.')]
   ];
   show(t('Assistance','Support'), answers.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')+
     '<p>E²C · <a href="tel:4242">4242</a> · <a href="mailto:contact@e2c.cg">contact@e2c.cg</a></p><a href="https://e2c.cg/" target="_blank" rel="noopener noreferrer">'+t('Site E²C','E²C website')+'</a>');
@@ -502,7 +597,9 @@ document.addEventListener('click', event => {
       $('#connection').focus();
       break;
     case 'lookup': render(1); $('#connection').focus(); break;
+    case 'pay':
     case 'modify': render(2); break;
+    case 'pdf': downloadRecent(trigger); break;
     case 'full':
     case 'preset':
       amount = String(trigger.dataset.value || billing.limit(state.bills,target));
